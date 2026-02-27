@@ -1,0 +1,122 @@
+[
+  {
+    "class": "Page-header",
+    "bbox": [
+      600.7552,
+      60.18720000000002,
+      1026.5728,
+      81.07679999999999
+    ],
+    "text": "**CUDA C++ Programming Guide, Release 12.8**"
+  },
+  {
+    "class": "Table",
+    "bbox": [
+      88.90880000000004,
+      152.96159999999998,
+      1024.9088,
+      601.064
+    ],
+    "text": "\n| Thread Scope | Description |\n| --- | --- |\n| cuda::threadscope::threadscope_thread | Only the CUDA thread which initiated asynchronous op- erations synchronizes. |\n| cuda::threadscope::threadscope_block | All or any CUDA threads within the same thread block as the initiating thread synchronizes. |\n| cuda::threadscope::threadScope_device | All or any CUDA threads in the same GPU device as the initiating thread syn- chronizes. |\n| cuda::threadscope::threadscope_system | All or any CUDA or CPU threads in the same system as the initiating thread syn- chronizes. |\n"
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      87.2448,
+      631.3744,
+      1026.5728,
+      677.864
+    ],
+    "text": "These thread scopes are implemented as extensions to standard C++ in the CUDA Standard C++ library."
+  },
+  {
+    "class": "Section-header",
+    "bbox": [
+      90.57280000000003,
+      738.6896000000002,
+      558.4896,
+      780.2639999999999
+    ],
+    "text": "## 5.6. Compute Capability"
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      820.2,
+      1026.5728,
+      912.9744000000001
+    ],
+    "text": "The _compute capability_ of a device is represented by a version number, also sometimes called its \u201cSM version\u201d. This version number identifies the features supported by the GPU hardware and is used by applications at runtime to determine which hardware features and/or instructions are available on the present GPU."
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      927.3104000000001,
+      1026.5728,
+      972.1615999999999
+    ],
+    "text": "The compute capability comprises a major revision number X and a minor revision number Y and is denoted by X.Y."
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      988.136,
+      1026.5728,
+      1103.4384
+    ],
+    "text": "Devices with the same major revision number are of the same core architecture. The major revision number is 9 for devices based on the _NVIDIA Hopper GPU_ architecture, 8 for devices based on the _NVIDIA Ampere GPU_ architecture, 7 for devices based on the _Volta_ architecture, 6 for devices based on the _Pascal_ architecture, 5 for devices based on the _Maxwell_ architecture, and 3 for devices based on the _Kepler_ architecture."
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      1119.4128,
+      1026.5728,
+      1164.264
+    ],
+    "text": "The minor revision number corresponds to an incremental improvement to the core architecture, possibly including new features."
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      1178.6,
+      1024.9088,
+      1221.8128
+    ],
+    "text": "_Turing_ is the architecture for devices of compute capability 7.5, and is an incremental update based on the _Volta_ architecture."
+  },
+  {
+    "class": "Text",
+    "bbox": [
+      88.90880000000004,
+      1237.7872,
+      1026.5728,
+      1284.2768
+    ],
+    "text": "_CUDA-Enabled GPUs_ lists of all CUDA-enabled devices along with their compute capability. _Compute Capabilities_ gives the technical specifications of each compute capability."
+  },
+  {
+    "class": "Footnote",
+    "bbox": [
+      88.90880000000004,
+      1322.5744,
+      1026.5728,
+      1415.3488
+    ],
+    "text": "**Note:** The compute capability version of a particular GPU should not be confused with the CUDA version (for example, CUDA 7.5, CUDA 8, CUDA 9), which is the version of the CUDA _software platform_. The CUDA platform is used by application developers to create applications that run on many generations of GPU architectures, including future GPU architectures yet to be invented. While new versions"
+  },
+  {
+    "class": "Page-footer",
+    "bbox": [
+      88.90880000000004,
+      1474.536,
+      1024.9088,
+      1495.4256
+    ],
+    "text": "**5.6. Compute Capability**<br> 19"
+  }
+]

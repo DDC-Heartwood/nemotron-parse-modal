@@ -1,0 +1,6 @@
+modal
+httpx
+aiohttp
+python-dotenv
+Pillow
+beautifulsoup4
