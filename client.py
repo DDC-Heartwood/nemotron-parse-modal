@@ -2,11 +2,12 @@
 
 Usage:
     python client.py document.png
-    python client.py document.png markdown
+    python client.py document.png --strip
 """
 
 import base64
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -22,18 +23,24 @@ BASE_URL = os.getenv("NEMOTRON_URL")
 MODAL_KEY = os.getenv("MODAL_KEY")
 MODAL_SECRET = os.getenv("MODAL_SECRET")
 
-# Task prompts from NVIDIA docs
+# Task prompts from NVIDIA docs (model always produces coordinates/classes)
 TASKS = {
     # Full: bounding boxes + class labels + markdown + no-text detection
     "full": "</s><s><predict_bbox><predict_classes><output_markdown><predict_no_text_in_pic>",
-    # Markdown only (faster, no spatial grounding)
-    "markdown": "</s><s><output_markdown>",
 }
+
+# Pattern matching coordinate tags <x_0.1234><y_0.5678> and class tags <class_Foo>
+_TAGS_RE = re.compile(r"<x_[\d.]+>|<y_[\d.]+>|<class_[^>]+>")
 
 MODEL_NAME = "nvidia/NVIDIA-Nemotron-Parse-v1.2"
 
 
-def parse_document(image_path: str, task: str = "full") -> str:
+def strip_tags(text: str) -> str:
+    """Remove coordinate and class tags, returning clean markdown."""
+    return _TAGS_RE.sub("", text)
+
+
+def parse_document(image_path: str) -> str:
     if not BASE_URL:
         print("Set NEMOTRON_URL to your Modal endpoint URL.", file=sys.stderr)
         sys.exit(1)
@@ -58,7 +65,7 @@ def parse_document(image_path: str, task: str = "full") -> str:
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": TASKS[task]},
+                        {"type": "text", "text": TASKS["full"]},
                         {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}},
                     ],
                 }
@@ -83,11 +90,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Parse a document image via Nemotron Parse.")
     parser.add_argument("image", help="Path to the input image")
     parser.add_argument("-o", "--output", help="Output path (default: <image>.txt)")
-    parser.add_argument("-t", "--task", choices=["full", "markdown"], default="full",
-                        help="Parse mode (default: full)")
+    parser.add_argument("-s", "--strip", action="store_true",
+                        help="Strip coordinate/class tags from output (clean markdown)")
     args = parser.parse_args()
 
-    result = parse_document(args.image, args.task)
+    result = parse_document(args.image)
+    if args.strip:
+        result = strip_tags(result)
 
     out_path = Path(args.output) if args.output else Path(args.image).with_suffix(".txt")
     out_path.write_text(result)
